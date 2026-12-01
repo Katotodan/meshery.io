@@ -693,7 +693,7 @@
 
 <h3 id="buttons-and-actions">Buttons and actions</h3>
 
-<p>The <code class="language-plaintext highlighter-rouge">.button a, input[type=submit]</code> selector uses <code class="language-plaintext highlighter-rouge">var(--brand-color-primary)</code>, white text, <code class="language-plaintext highlighter-rouge">7px</code> rounding, and <code class="language-plaintext highlighter-rouge">10px 30px</code> padding; its hover background uses <code class="language-plaintext highlighter-rouge">var(--brand-color-secondary)</code>. This shipped white-on-teal pairing has a contrast gap (see above). The <code class="language-plaintext highlighter-rouge">.button.alt a</code> action is translucent white with a <code class="language-plaintext highlighter-rouge">1px</code> translucent border, <code class="language-plaintext highlighter-rouge">3px</code> rounding, and <code class="language-plaintext highlighter-rouge">16px 50px</code> padding. The <code class="language-plaintext highlighter-rouge">.button-para .link</code> CTA uses a hard-coded teal background, white text, <code class="language-plaintext highlighter-rouge">7px</code> rounding, and <code class="language-plaintext highlighter-rouge">.5rem</code> padding. Saffron is an action color, not a documented shared secondary-button variant; use dark text on saffron backgrounds. Check the owning Sass before documenting catalog-action values.</p>
+<p>The <code class="language-plaintext highlighter-rouge">.button a, input[type=submit]</code> selector uses <code class="language-plaintext highlighter-rouge">var(--brand-color-primary)</code>, white text, <code class="language-plaintext highlighter-rouge">7px</code> rounding, and <code class="language-plaintext highlighter-rouge">10px 30px</code> padding; its hover background uses <code class="language-plaintext highlighter-rouge">var(--brand-color-secondary)</code>. This shipped white-on-teal pairing has a contrast gap (see above). The <code class="language-plaintext highlighter-rouge">.button.alt a</code> action is translucent white with a <code class="language-plaintext highlighter-rouge">1px</code> translucent border, <code class="language-plaintext highlighter-rouge">3px</code> rounding, and <code class="language-plaintext highlighter-rouge">16px 50px</code> padding. The <code class="language-plaintext highlighter-rouge">.button-para .link</code> CTA uses a hard-coded teal background, dark <code class="language-plaintext highlighter-rouge">var(--color-on-brand)</code> text, <code class="language-plaintext highlighter-rouge">7px</code> rounding, and <code class="language-plaintext highlighter-rouge">.5rem</code> padding. Saffron is an action color, not a documented shared secondary-button variant; use dark text on saffron backgrounds. Check the owning Sass before documenting catalog-action values.</p>
 
 <h3 id="cards-panels-and-catalog-surfaces">Cards, panels, and catalog surfaces</h3>
 
@@ -978,6 +978,20 @@
         if (!sortSelect) {
             return;
         }
+        // Search and the filter checkboxes don't combine yet (the last one applied wins),
+        // so remember which ran last and let sorting re-apply that same view
+        var lastApplied = "filters";
+        var searchBox = document.getElementById("search");
+        if (searchBox) {
+            searchBox.addEventListener("input", function () {
+                lastApplied = "search";
+            });
+        }
+        document.addEventListener("click", function (e) {
+            if (e.target.matches("#category-div input, #compatibility-div input, #cardpatterntype-div input")) {
+                lastApplied = "filters";
+            }
+        });
         sortSelect.addEventListener("change", function () {
             var sortValue = this.value;
             var cardsContainer = document.querySelector(".row");
@@ -1014,6 +1028,15 @@
             catalog.forEach(function (pattern) {
                 cardsContainer.appendChild(pattern);
             });
+
+            // Re-paginate in the new order, starting from page 1, re-applying
+            // whichever view (search or filters) the user applied last
+            var searchInput = document.getElementById("search");
+            if (searchInput && lastApplied === "search") {
+                searchInput.dispatchEvent(new Event("input"));
+            } else {
+                document.dispatchEvent(new Event("catalog:reordered"));
+            }
         });
     // Search functionality
     function setupSearchFunction() {

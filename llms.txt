@@ -718,6 +718,16 @@ Designs capture the desired state of your infrastructure, components and relatio
 
  DEPLOYMENT
 
+#### Meshery Playground - Web App (Copy)
+
+###### MESHERY4be6
+
+ ](https://meshery.io/catalog/deployment/meshery-playground-web-app-copy-2e9f4e28-b9c2-4be6-9cb1-a93615470675.html)
+
+[ 
+
+ DEPLOYMENT
+
 #### VPC-WORKFLOW-DESIGN
 
 ###### MESHERY461e
@@ -1198,11 +1208,11 @@ Designs capture the desired state of your infrastructure, components and relatio
 
  DEPLOYMENT
 
-#### VoteSecure-Architecture
+#### VoteSecure-K8s-Architecture
 
 ###### MESHERY4936
 
- ](https://meshery.io/catalog/deployment/votesecure-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html)
+ ](https://meshery.io/catalog/deployment/votesecure-k8s-architecture-4c7673f9-d20c-4936-8890-e1fb5dcfc43f.html)
 
 [ 
 
@@ -2998,6 +3008,16 @@ Designs capture the desired state of your infrastructure, components and relatio
 
  DEPLOYMENT
 
+#### Atharva - WordPress Kubernetes Architecture
+
+###### MESHERY4fce
+
+ ](https://meshery.io/catalog/deployment/atharva-wordpress-kubernetes-architecture-efb9258a-773e-4fce-8f62-a444299eaf1f.html)
+
+[ 
+
+ DEPLOYMENT
+
 #### Canary Release with Policy Guardrails
 
 ###### MESHERY45e9
@@ -4248,6 +4268,16 @@ Designs capture the desired state of your infrastructure, components and relatio
 
  WORKLOADS
 
+#### WordPress on Kubernetes with MySQL
+
+###### MESHERY4532
+
+ ](https://meshery.io/catalog/workloads/wordpress-on-kubernetes-with-mysql-bc1cc8eb-1171-4532-a62f-cb9d247b4c22.html)
+
+[ 
+
+ WORKLOADS
+
 #### Kubernetes Cluster Architecture
 
 ###### MESHERY492c
@@ -4314,7 +4344,7 @@ Designs capture the desired state of your infrastructure, components and relatio
 
  ](https://meshery.io/catalog/workloads/zookeeper-cluster-fde9c2da-e402-4f53-b7cd-02036ac65043.html)
 
-422
+425
 
 Designs
 
@@ -4328,13 +4358,15 @@ Create as many workspaces as you need to organize designs, environments, and acc
 
 [Learn about Workspaces](https://docs.meshery.io/concepts/logical/workspaces)
 
-  
+[](https://meshery.io/assets/images/features/workspace.gif)  
 
 ## Manage your resources with Environments
 
 Environments make it easier for you to manage, share, and work with a collection of resources as a group, instead of dealing with all your connections and credentials on an individual basis.
 
 [View Docs](https://docs.meshery.io/concepts/logical/environments)
+
+[](https://meshery.io/assets/images/features/environments.gif)
 
 ## The foundation for your internal developer platform.
 
@@ -4350,7 +4382,7 @@ See live state through MeshSync discovery and act on many clusters and cloud acc
 
 [View Docs](https://docs.meshery.io/guides/configuration-management)
 
-  
+[](https://meshery.io/assets/images/screens/multi-cluster-management.gif)  
 
 Where Meshery fits
 

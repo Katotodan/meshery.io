@@ -1951,6 +1951,7 @@ body.dark-mode .dark-mode-contrast {
 .blog-post h2 {
   text-align: left;
   text-transform: none;
+  overflow-wrap: anywhere;
 }
 .blog-post h2 a {
   color: var(--color-secondary-medium);
@@ -2028,9 +2029,11 @@ body.dark-mode .dark-mode-contrast {
   display: flex;
   justify-content: center;
   margin: 1.5rem 0;
+  color: var(--color-secondary-dark);
 }
-.pagination .page_number {
-  color: var(--color-primary-qtext);
+.pagination .page_number,
+.pagination .page-number {
+  color: var(--color-secondary-dark);
   margin: 0rem 2rem;
 }
 
@@ -2128,6 +2131,17 @@ figcaption {
   background: rgba(128, 128, 128, 0.25);
 }
 
+.mailing-btn .button {
+  color: var(--color-on-brand);
+}
+.mailing-btn .newsletter-subscribe-btn:hover {
+  color: var(--color-on-brand);
+}
+.mailing-btn .newsletter-subscribe-btn:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: -2px;
+}
+
 .button a, input[type=submit] {
   color: #fff;
   text-decoration: none;
@@ -2165,7 +2179,7 @@ figcaption {
   flex-direction: column;
   align-items: start;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-on-brand);
   border-radius: 7px;
   padding: 0.5rem;
   background: #00B39F;
@@ -2174,7 +2188,21 @@ figcaption {
 .button-para .link:hover {
   text-decoration: none;
   background: #00d3a9;
-  color: white !important;
+  color: var(--color-on-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-para .link {
+    transition: none;
+  }
+  .button-para .link:hover {
+    transform: none;
+  }
+}
+.button-para .link:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: -2px;
 }
 
 .button-para .link:hover {
@@ -3249,19 +3277,50 @@ body.dark-mode .leaderboard-table tbody tr:hover {
 .calendar-meetings .catalog-subtext {
   margin-bottom: 2rem;
 }
-.calendar-meetings .fc-button {
+.calendar-meetings .fc-button,
+.calendar-meetings .fc-button-primary {
   transition: all 0.4s;
   border: none;
-  background-color: var(--brand-color-secondary) !important;
+  color: var(--color-white);
+  background-color: var(--brand-color-secondary);
 }
-.calendar-meetings .fc-button:hover {
-  background-color: var(--brand-color-primary) !important;
+.calendar-meetings .fc-button:hover,
+.calendar-meetings .fc-button-primary:hover {
+  background-color: var(--brand-color-primary);
 }
 .calendar-meetings .fc-right > .fc-addToCalendar-button {
-  background-color: var(--action-color-dark) !important;
+  color: var(--color-white);
+  background-color: var(--action-color-dark);
 }
 .calendar-meetings .fc-right > .fc-addToCalendar-button:hover {
-  background-color: var(--action-color-dark-hover) !important;
+  background-color: var(--action-color-dark-hover);
+}
+.calendar-meetings a.fc-event,
+.calendar-meetings .fc-event {
+  background-color: color-mix(in srgb, var(--brand-color-secondary) 70%, black);
+  border-color: color-mix(in srgb, var(--brand-color-secondary) 60%, black);
+  color: var(--color-white);
+}
+.calendar-meetings a.fc-event .fc-title,
+.calendar-meetings a.fc-event .fc-time,
+.calendar-meetings .fc-event .fc-title,
+.calendar-meetings .fc-event .fc-time {
+  color: var(--color-white);
+  font-weight: 600;
+}
+.calendar-meetings a.fc-event:hover,
+.calendar-meetings .fc-event:hover {
+  background-color: color-mix(in srgb, var(--brand-color-secondary) 55%, black);
+  border-color: var(--brand-color-primary);
+  color: var(--color-white);
+  text-decoration: none;
+}
+.calendar-meetings .fc-unthemed td.fc-today {
+  background: color-mix(in srgb, var(--brand-color-secondary) 20%, transparent);
+}
+.calendar-meetings .fc-unthemed td.fc-today .fc-day-number {
+  color: var(--color-secondary-light);
+  font-weight: bold;
 }
 @media (max-width: 574px) {
   .calendar-meetings .fc-prev-button, .calendar-meetings .fc-next-button, .calendar-meetings .fc-today-button {
@@ -7130,8 +7189,10 @@ iframe {
 }
 .talks-and-presentations .modal-window > div {
   position: absolute;
-  top: 50%;
+  top: 54%;
   left: 50%;
+  flex-direction: column;
+  overflow-wrap: normal;
   width: fit-content;
   height: fit-content;
   transform: translate(-50%, -50%);
@@ -7287,10 +7348,17 @@ iframe {
     height: 100%;
     margin-top: 2rem;
   }
+  .talks-and-presentations .modal-window > div {
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+  }
   .talks-and-presentations iframe {
-    height: 150px;
-    width: auto;
+    height: 170px;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
   }
 }
 @media screen and (max-width: 450px) {
@@ -7682,19 +7750,19 @@ h2.sub-text {
   margin-top: 2rem;
 }
 
-.home-hero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link),
-.content a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link),
-.reversehero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link),
-.adopter-section a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link),
-.home-band a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link) {
+.home-hero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn),
+.content a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn),
+.reversehero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn),
+.adopter-section a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn),
+.home-band a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn) {
   color: var(--brand-color-primary);
   text-decoration: none;
 }
-.home-hero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):hover,
-.content a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):hover,
-.reversehero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):hover,
-.adopter-section a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):hover,
-.home-band a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):hover {
+.home-hero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn):hover,
+.content a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn):hover,
+.reversehero a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn):hover,
+.adopter-section a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn):hover,
+.home-band a:not(.highlight):not(.card):not([class*=button-]):not(.scroll-to-up-button):not(.cstore-cta-primary):not(.cstore-cta-secondary):not(.features-cta-link):not(.link):not(.newsletter-subscribe-btn):hover {
   color: var(--brand-color-secondary);
 }
 
