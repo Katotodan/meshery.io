@@ -42,7 +42,7 @@ html, body {
 }
 
 body {
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   background: var(--background-light) !important;
   transition: all 0.5s;
@@ -78,7 +78,7 @@ h1 {
   font-size: 2.3em;
   margin: 0;
   color: var(--color-secondary-dark);
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -103,7 +103,7 @@ h2 {
   font-size: 2.2em;
   margin: 0 0 30px 0;
   color: var(--color-secondary-medium);
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -115,13 +115,13 @@ h3 {
   font-size: 2rem;
   margin: 20px 0 10px 0;
   color: var(--color-secondary-dark);
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 h4, h5, h6 {
   color: var(--color-secondary-dark);
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -515,6 +515,7 @@ main#main-content:focus {
 .hero .hero-preview-image {
   width: 100%;
   max-width: 750px;
+  height: auto;
 }
 
 .bg-white {
@@ -1260,6 +1261,10 @@ div.highlight pre.highlight code {
   background: var(--background-light);
 }
 
+.getting-started .toggle.hideDiv:not(.showDiv) {
+  display: none;
+}
+
 .showDiv {
   pointer-events: all;
   padding: 15px;
@@ -1281,12 +1286,12 @@ div.highlight pre.highlight code {
   display: none;
 }
 
-#bounce {
+.bounce {
   height: 60px;
   width: 60px;
 }
 
-#bounce:hover {
+.bounce:hover {
   transition: transform 350ms;
   -ms-transform: scale(1.3) translateZ(0); /* IE 9 */
   -webkit-transform: scale(1.3) translateZ(0); /* Safari 3-8 */
@@ -1397,11 +1402,16 @@ div.highlight pre.highlight code {
 }
 
 .platform-option {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
   border-radius: 10px;
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.platform-option.selected {
+.platform-option[aria-expanded=true] {
   background: rgba(0, 179, 159, 0.12);
   box-shadow: inset 0 0 0 1px rgba(0, 179, 159, 0.6);
 }
@@ -1470,7 +1480,7 @@ div.highlight pre.highlight code {
   margin-left: -45px;
 }
 
-/* Show the tooltip text when you mouse over the tooltip container */
+.platform-option:focus-visible .tooltiptext,
 .tooltip:hover .tooltiptext {
   visibility: visible;
 }
@@ -1763,6 +1773,8 @@ div.highlight pre.highlight code {
 .tab button {
   padding: 0.5em;
   color: var(--color-secondary-dark);
+  background-color: transparent;
+  border: none;
 }
 .tab button:hover {
   background-color: transparent;
@@ -1770,7 +1782,7 @@ div.highlight pre.highlight code {
 }
 .tab button.active {
   background-color: #00d3a9;
-  color: white;
+  color: #212529;
   border-radius: 0.5rem;
 }
 
@@ -2137,11 +2149,149 @@ figcaption {
 .mailing-btn .newsletter-subscribe-btn:hover {
   color: var(--color-on-brand);
 }
-.mailing-btn .newsletter-subscribe-btn:focus-visible {
-  outline: 2px solid var(--color-on-brand);
-  outline-offset: -2px;
+
+.mailing-btn .button:focus-visible,
+.mailing-row-single .button:focus-visible {
+  outline: 3px solid #008F80;
+  outline-offset: 3px;
 }
 
+body.dark-mode .mailing-btn .button:focus-visible,
+body.dark-mode .mailing-row-single .button:focus-visible {
+  outline-color: var(--brand-color-secondary);
+}
+
+.event-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 2rem 0;
+}
+
+.event-card {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 460px;
+  min-width: 0;
+  padding: 22px 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.event-card__date {
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.event-card__title {
+  margin: 0 0 10px;
+  color: #111827;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.event-card__location {
+  margin: 0 0 6px;
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.event-card__speakers {
+  margin: 0 0 18px;
+  color: #6b7280;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.event-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.event-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Light mode — preserve the original event card appearance */
+.event-cards .event-card--lightning {
+  background-color: #f0faf8;
+  border: 1px solid #d4ece6;
+  border-left: 7px solid #00b39f;
+}
+
+.event-cards .event-card--contribfest {
+  background-color: #f1f7fc;
+  border: 1px solid #d4e5f4;
+  border-left: 7px solid #2563eb;
+}
+
+.event-card--lightning .event-card__date,
+.event-card--lightning .event-card__tag {
+  color: #007a6c;
+}
+
+.event-card--contribfest .event-card__date,
+.event-card--contribfest .event-card__tag {
+  color: #1d4ed8;
+}
+
+/* Dark mode */
+.dark-mode .event-cards .event-card--lightning {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-dark);
+  border-left-color: var(--brand-color-secondary);
+  box-shadow: none;
+}
+
+.dark-mode .event-cards .event-card--contribfest {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-dark);
+  border-left-color: var(--brand-color-tertiary);
+  box-shadow: none;
+}
+
+.dark-mode .event-card__title {
+  color: var(--color-secondary-dark);
+}
+
+.dark-mode .event-card__location {
+  color: var(--color-secondary-medium);
+}
+
+.dark-mode .event-card__speakers {
+  color: var(--color-grey-light);
+}
+
+.dark-mode .event-card--lightning .event-card__date,
+.dark-mode .event-card--lightning .event-card__tag {
+  color: var(--brand-color-secondary);
+}
+
+.dark-mode .event-card--contribfest .event-card__date,
+.dark-mode .event-card--contribfest .event-card__tag {
+  color: var(--brand-color-tertiary);
+}
+
+@media screen and (max-width: 600px) {
+  .event-cards {
+    gap: 1rem;
+  }
+  .event-card {
+    flex-basis: 100%;
+    padding: 1.25rem;
+  }
+}
 .button a, input[type=submit] {
   color: #fff;
   text-decoration: none;
@@ -2800,7 +2950,7 @@ footer .legal-line a {
 }
 
 .leaderboard-filter::placeholder {
-  color: var(--color-grey-light);
+  color: var(--color-secondary-light);
 }
 
 .leaderboard-filter:focus-visible {
@@ -2983,7 +3133,7 @@ body.dark-mode .period-select {
 
 .podium-stat-label {
   font-size: 0.72rem;
-  color: var(--color-grey-light);
+  color: var(--color-secondary-light);
 }
 
 .podium-stat-value {
@@ -3503,13 +3653,20 @@ body.dark-mode .leaderboard-table tbody tr:hover {
   width: 100%;
   height: 100%;
   text-align: center;
-  transition: transform 0.6s;
+  transition: transform 0.6s, box-shadow 0.6s;
   transform-style: preserve-3d;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
   border-radius: 15px;
 }
-.card:hover .card-inner {
-  transform: translateY(-2%);
+@media (hover: hover) {
+  .card:hover .card-inner {
+    transform: translateY(-2%);
+  }
+}
+.card:active .card-inner, a:active > .card > .card-inner {
+  transform: translateY(1%) scale(0.98);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .card .front,
 .card .back {
@@ -3534,6 +3691,30 @@ body.dark-mode .leaderboard-table tbody tr:hover {
   cursor: pointer;
 }
 
+a:has(> .card) {
+  display: inline-block;
+  border-radius: 15px;
+  text-decoration: none;
+}
+a:has(> .card):focus-visible {
+  outline: 3px solid var(--color-secondary-dark);
+  outline-offset: 4px;
+}
+.catalog-container a:has(> .card):focus-visible {
+  outline-color: var(--color-white);
+}
+a:has(> .card):focus-visible:not(:active) .card-inner {
+  transform: translateY(-2%);
+  box-shadow: 0 6px 12px 0 rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card .card-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 .pattern-image-overlay {
   opacity: 0.2;
   width: 60%;
@@ -3633,6 +3814,10 @@ p {
 }
 
 .column:has(.card) {
+  display: block;
+}
+
+.catalog-preview-section .catalog-grid .patternCard {
   display: block;
 }
 
@@ -6666,18 +6851,14 @@ img.pattern-snapshot:hover {
 
 @keyframes animatetop {
   from {
-    top: -300px;
+    transform: translateY(-100%);
     opacity: 0;
   }
   to {
-    top: 0;
+    transform: translateY(0);
     opacity: 1;
   }
 }
-.sitewide-banner.hidden {
-  max-height: 0;
-}
-
 .sitewide-banner.dismissed,
 .banner-dismissed .sitewide-banner {
   display: none;
@@ -6759,6 +6940,13 @@ img.pattern-snapshot:hover {
   font-weight: 500;
   font-style: italic;
   font-display: swap;
+}
+@font-face {
+  font-family: "Qanelas Soft Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto"), local("Liberation Sans"), local("DejaVu Sans");
+  ascent-override: 90%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Qanelas Soft";
@@ -7296,10 +7484,10 @@ iframe {
 .talks-and-presentations th.topic {
   width: 45%;
 }
-.talks-and-presentations th:nth-child(2) {
+.talks-and-presentations th.resources {
   width: 25%;
 }
-.talks-and-presentations th:nth-child(3) {
+.talks-and-presentations th.presenter {
   width: 30%;
 }
 .talks-and-presentations th, .talks-and-presentations td {
@@ -7528,10 +7716,13 @@ iframe {
 }
 .home-hero h1 {
   font-size: 2.2em;
+  line-height: 1.2;
   margin: 0 0 1rem 0;
 }
 .home-hero .meshery-repo {
   height: 1.75rem;
+  width: auto;
+  object-fit: contain;
   margin-top: 1rem;
 }
 @media (max-width: 600px) {
@@ -7697,12 +7888,9 @@ iframe {
 #ai-agents {
   padding-bottom: 7rem;
 }
-#ai-agents .home-band-actions {
-  justify-content: flex-start;
-}
 
 h2.sub-text {
-  font-family: "Qanelas Soft", "Open Sans", sans-serif;
+  font-family: "Qanelas Soft", "Qanelas Soft Fallback", "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
